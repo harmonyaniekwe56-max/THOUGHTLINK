@@ -171,20 +171,37 @@ footer {
   VYRA TECHNOLOGIES · EXPERIMENTAL RESEARCH
 </footer>
 
-<script>
+>
+
+<script type="module">
+import { SignalEngine } from "./signal-engine.js";
+
+const engine = new SignalEngine();
+
 const sensor = document.getElementById("sensor");
 const status = document.getElementById("status");
 const result = document.getElementById("result");
 const button = document.getElementById("connect");
 
 button.addEventListener("click", () => {
-  status.textContent = "DEMO MODE ACTIVE";
+  status.textContent = "SIMULATION RUNNING";
 
-  result.textContent =
-    "This is a visual demonstration. No biological signals are being measured. Real signal interpretation will require external sensors.";
+  const sample = engine.generateSample();
+  const analysis = engine.analyse(sample);
 
-  button.textContent = "Demo Active";
-  button.disabled = true;
+  result.innerHTML = `
+    <strong>Simulated signal readings</strong><br><br>
+    EDA: ${sample.eda}<br>
+    Pulse: ${sample.pulse} bpm<br>
+    Temperature: ${sample.temperature} °C<br><br>
+
+    <strong>Observations</strong><br>
+    ${analysis.observations.join("<br>")}<br><br>
+
+    ${analysis.interpretation}
+  `;
+
+  button.textContent = "Generate Another Sample";
 });
 
 sensor.addEventListener("pointerdown", () => {
@@ -195,7 +212,5 @@ sensor.addEventListener("pointerup", () => {
   sensor.style.boxShadow = "0 0 45px #6d28d955";
 });
 </script>
-
 </body>
 </html>
-
