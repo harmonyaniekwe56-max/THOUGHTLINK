@@ -4,131 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THOUGHTLINK | VYRA</title>
+
+<title>THOUGHTLINK | VYRA TECHNOLOGIES</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
   background: #080812;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 24px 7%;
-  border-bottom: 1px solid #25233b;
+  padding: 22px 6%;
+  border-bottom: 1px solid #27233b;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .logo {
-  color: #a78bfa;
+  color: #b69aff;
   font-weight: bold;
   letter-spacing: 3px;
 }
 
 .brand {
-  color: #77758e;
-  font-size: 11px;
+  color: #77738f;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
 main {
-  width: min(900px, 90%);
-  margin: 75px auto;
-  text-align: center;
+  max-width: 1100px;
+  width: 90%;
+  margin: 45px auto;
 }
 
 h1 {
-  font-size: clamp(32px, 6vw, 54px);
-  letter-spacing: 5px;
+  font-size: clamp(30px, 5vw, 48px);
   color: #c4b5fd;
+  letter-spacing: 3px;
 }
 
 .subtitle {
-  color: #9995b5;
-  margin-top: 14px;
-  line-height: 1.7;
-}
-
-.sensor {
-  width: 180px;
-  height: 180px;
-  margin: 55px auto 25px;
-  border: 2px solid #8b5cf6;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(circle, #252044, #0b0a18);
-  box-shadow: 0 0 45px #6d28d955;
-  cursor: pointer;
-  transition: 0.3s;
-  touch-action: manipulation;
-}
-
-.sensor:active {
-  transform: scale(.96);
-}
-
-.sensor span {
-  font-size: 65px;
-  color: #c4b5fd;
+  color: #9691ad;
+  margin-top: 12px;
+  line-height: 1.6;
 }
 
 .status {
-  color: #a78bfa;
+  display: inline-block;
+  margin-top: 25px;
+  padding: 9px 14px;
+  background: #17152b;
+  border: 1px solid #51417d;
+  border-radius: 20px;
+  color: #c4b5fd;
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #111020;
+  border: 1px solid #292541;
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.card h3 {
+  color: #aaa2c8;
   font-size: 13px;
-  letter-spacing: 2px;
+}
+
+.value {
+  font-size: 32px;
+  margin-top: 18px;
+  color: #c4b5fd;
+}
+
+.unit {
+  color: #77738f;
+  font-size: 12px;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.section h2 {
+  color: #c4b5fd;
+  font-size: 19px;
+  margin-bottom: 15px;
 }
 
 .panel {
-  margin: 35px auto;
-  max-width: 520px;
-  padding: 25px;
   background: #111020;
   border: 1px solid #292541;
-  border-radius: 14px;
-  text-align: left;
-}
-
-.panel h3 {
-  color: #c4b5fd;
-  margin-bottom: 12px;
-}
-
-.panel p {
+  border-radius: 13px;
+  padding: 24px;
+  line-height: 1.8;
   color: #aaa6bf;
-  line-height: 1.7;
-  font-size: 14px;
+}
+
+.panel strong {
+  color: white;
 }
 
 button {
-  background: #7c3aed;
-  color: white;
   border: none;
-  padding: 14px 28px;
-  border-radius: 8px;
+  padding: 13px 22px;
+  border-radius: 7px;
   cursor: pointer;
-  margin-top: 20px;
+  margin: 20px 8px 0 0;
+  font-weight: bold;
 }
 
-button:hover {
-  background: #6d28d9;
+.primary {
+  background: #7c3aed;
+  color: white;
+}
+
+.secondary {
+  background: #211d38;
+  color: #c4b5fd;
+  border: 1px solid #51417d;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  padding: 13px;
+  background: #17152b;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #aaa6bf;
+}
+
+.warning {
+  color: #e6c98b;
+  font-size: 12px;
+  margin-top: 15px;
 }
 
 footer {
   text-align: center;
+  padding: 30px;
   color: #625e78;
   font-size: 11px;
-  padding: 25px;
 }
 </style>
 </head>
@@ -137,80 +180,186 @@ footer {
 
 <header>
   <div class="logo">THOUGHTLINK</div>
-  <div class="brand">A VYRA RESEARCH PROJECT</div>
+  <div class="brand">VYRA TECHNOLOGIES</div>
 </header>
 
 <main>
-  <h1>Beyond Touch.</h1>
+
+  <h1>Research Dashboard</h1>
 
   <p class="subtitle">
-    Exploring a new connection between human biological
-    signals and artificial intelligence.
+    Exploring biological signal patterns through experimental
+    artificial intelligence.
   </p>
 
-  <div class="sensor" id="sensor">
-    <span>◎</span>
-  </div>
-
   <div class="status" id="status">
-    WAITING FOR CONTACT
+    SYSTEM READY
   </div>
 
-  <div class="panel">
-    <h3>Signal Interpretation</h3>
-    <p id="result">
-      No biological sensor is connected.
-      This prototype cannot detect or read thoughts.
-    </p>
+  <div class="grid">
+
+    <div class="card">
+      <h3>SKIN CONDUCTANCE · SIMULATED</h3>
+      <div class="value" id="eda">--</div>
+      <div class="unit">Demo units</div>
+    </div>
+
+    <div class="card">
+      <h3>PULSE · SIMULATED</h3>
+      <div class="value" id="pulse">--</div>
+      <div class="unit">BPM</div>
+    </div>
+
+    <div class="card">
+      <h3>TEMPERATURE · SIMULATED</h3>
+      <div class="value" id="temperature">--</div>
+      <div class="unit">°C</div>
+    </div>
+
   </div>
 
-  <button id="connect">Begin Demo</button>
+  <div class="section">
+    <h2>Pattern Intelligence</h2>
+
+    <div class="panel">
+      <strong id="patternStatus">Waiting for samples</strong>
+      <p id="patternMessage">
+        Start an experiment to collect simulated data.
+      </p>
+      <p id="observations"></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>AI Interpretation</h2>
+
+    <div class="panel" id="interpretation">
+      No analysis has been performed yet.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Experiment History</h2>
+
+    <div class="panel">
+      <div id="history">
+        No recorded experiments.
+      </div>
+    </div>
+  </div>
+
+  <button class="primary" id="run">
+    Run Experiment
+  </button>
+
+  <button class="secondary" id="reset">
+    Reset Experiment
+  </button>
+
+  <p class="warning">
+    Research simulation only. No biological signals or actual
+    thoughts are being measured.
+  </p>
+
 </main>
 
 <footer>
-  VYRA TECHNOLOGIES · EXPERIMENTAL RESEARCH
+  VYRA TECHNOLOGIES · THOUGHTLINK RESEARCH
 </footer>
 
->
-
 <script type="module">
-import { SignalEngine } from "./signal-engine.js";
 
-const engine = new SignalEngine();
+import { ThoughtLink } from "./thoughtlink.js";
 
-const sensor = document.getElementById("sensor");
-const status = document.getElementById("status");
-const result = document.getElementById("result");
-const button = document.getElementById("connect");
+const system = new ThoughtLink();
 
-button.addEventListener("click", () => {
-  status.textContent = "SIMULATION RUNNING";
+const runButton = document.getElementById("run");
+const resetButton = document.getElementById("reset");
 
-  const sample = engine.generateSample();
-  const analysis = engine.analyse(sample);
+let experimentCount = 0;
 
-  result.innerHTML = `
-    <strong>Simulated signal readings</strong><br><br>
-    EDA: ${sample.eda}<br>
-    Pulse: ${sample.pulse} bpm<br>
-    Temperature: ${sample.temperature} °C<br><br>
+function runExperiment() {
 
-    <strong>Observations</strong><br>
-    ${analysis.observations.join("<br>")}<br><br>
+  const result = system.runExperiment();
 
-    ${analysis.interpretation}
-  `;
+  experimentCount++;
 
-  button.textContent = "Generate Another Sample";
+  const sample = result.sample;
+  const pattern = result.pattern;
+  const analysis = result.analysis;
+
+  document.getElementById("eda").textContent =
+    sample.eda;
+
+  document.getElementById("pulse").textContent =
+    sample.pulse;
+
+  document.getElementById("temperature").textContent =
+    sample.temperature;
+
+  document.getElementById("status").textContent =
+    "EXPERIMENT ACTIVE · " + experimentCount;
+
+  document.getElementById("patternStatus").textContent =
+    pattern.status;
+
+  document.getElementById("patternMessage").textContent =
+    pattern.message;
+
+  document.getElementById("observations").textContent =
+    pattern.unusual
+      ? pattern.unusual.join(" · ")
+      : "No baseline comparison yet.";
+
+  document.getElementById("interpretation").textContent =
+    analysis.interpretation;
+
+  const history = document.getElementById("history");
+
+  const item = document.createElement("div");
+
+  item.className = "history-item";
+
+  item.textContent =
+    "Experiment " + experimentCount +
+    " | Pulse: " + sample.pulse +
+    " | EDA: " + sample.eda +
+    " | " + pattern.status;
+
+  history.prepend(item);
+}
+
+runButton.addEventListener("click", runExperiment);
+
+resetButton.addEventListener("click", () => {
+
+  system.resetExperiment();
+
+  experimentCount = 0;
+
+  document.getElementById("eda").textContent = "--";
+  document.getElementById("pulse").textContent = "--";
+  document.getElementById("temperature").textContent = "--";
+
+  document.getElementById("status").textContent =
+    "SYSTEM RESET";
+
+  document.getElementById("patternStatus").textContent =
+    "Waiting for samples";
+
+  document.getElementById("patternMessage").textContent =
+    "Start a new experiment.";
+
+  document.getElementById("observations").textContent = "";
+
+  document.getElementById("interpretation").textContent =
+    "No analysis has been performed yet.";
+
+  document.getElementById("history").textContent =
+    "No recorded experiments.";
 });
 
-sensor.addEventListener("pointerdown", () => {
-  sensor.style.boxShadow = "0 0 65px #a78bfa";
-});
-
-sensor.addEventListener("pointerup", () => {
-  sensor.style.boxShadow = "0 0 45px #6d28d955";
-});
 </script>
+
 </body>
 </html>
