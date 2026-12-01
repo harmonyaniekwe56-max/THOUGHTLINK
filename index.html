@@ -2,35 +2,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THOUGHTLINK | VYRA</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THOUGHTLINK | VYRA</title>
 
-    body {
-      min-height: 100vh;
-      background: #080812;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    h1 {
-      color: #a78bfa;
-      font-size: clamp(2.5rem, 9vw, 6rem);
-      letter-spacing: 0.12em;
-      font-weight: 800;
-      text-align: center;
-    }
-  </style>
+body {
+  min-height: 100vh;
+  background: #080812;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 24px 7%;
+  border-bottom: 1px solid #25233b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #a78bfa;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.brand {
+  color: #77758e;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  width: min(900px, 90%);
+  margin: 75px auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 54px);
+  letter-spacing: 5px;
+  color: #c4b5fd;
+}
+
+.subtitle {
+  color: #9995b5;
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.sensor {
+  width: 180px;
+  height: 180px;
+  margin: 55px auto 25px;
+  border: 2px solid #8b5cf6;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #252044, #0b0a18);
+  box-shadow: 0 0 45px #6d28d955;
+  cursor: pointer;
+  transition: 0.3s;
+  touch-action: manipulation;
+}
+
+.sensor:active {
+  transform: scale(.96);
+}
+
+.sensor span {
+  font-size: 65px;
+  color: #c4b5fd;
+}
+
+.status {
+  color: #a78bfa;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  margin: 35px auto;
+  max-width: 520px;
+  padding: 25px;
+  background: #111020;
+  border: 1px solid #292541;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.panel h3 {
+  color: #c4b5fd;
+  margin-bottom: 12px;
+}
+
+.panel p {
+  color: #aaa6bf;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+button {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #6d28d9;
+}
+
+footer {
+  text-align: center;
+  color: #625e78;
+  font-size: 11px;
+  padding: 25px;
+}
+</style>
 </head>
+
 <body>
-  <h1>THOUGHTLINK</h1>
+
+<header>
+  <div class="logo">THOUGHTLINK</div>
+  <div class="brand">A VYRA RESEARCH PROJECT</div>
+</header>
+
+<main>
+  <h1>Beyond Touch.</h1>
+
+  <p class="subtitle">
+    Exploring a new connection between human biological
+    signals and artificial intelligence.
+  </p>
+
+  <div class="sensor" id="sensor">
+    <span>◎</span>
+  </div>
+
+  <div class="status" id="status">
+    WAITING FOR CONTACT
+  </div>
+
+  <div class="panel">
+    <h3>Signal Interpretation</h3>
+    <p id="result">
+      No biological sensor is connected.
+      This prototype cannot detect or read thoughts.
+    </p>
+  </div>
+
+  <button id="connect">Begin Demo</button>
+</main>
+
+<footer>
+  VYRA TECHNOLOGIES · EXPERIMENTAL RESEARCH
+</footer>
+
+<script>
+const sensor = document.getElementById("sensor");
+const status = document.getElementById("status");
+const result = document.getElementById("result");
+const button = document.getElementById("connect");
+
+button.addEventListener("click", () => {
+  status.textContent = "DEMO MODE ACTIVE";
+
+  result.textContent =
+    "This is a visual demonstration. No biological signals are being measured. Real signal interpretation will require external sensors.";
+
+  button.textContent = "Demo Active";
+  button.disabled = true;
+});
+
+sensor.addEventListener("pointerdown", () => {
+  sensor.style.boxShadow = "0 0 65px #a78bfa";
+});
+
+sensor.addEventListener("pointerup", () => {
+  sensor.style.boxShadow = "0 0 45px #6d28d955";
+});
+</script>
+
 </body>
 </html>
+
