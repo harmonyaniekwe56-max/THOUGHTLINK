@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100e25">
+  <title>THOUGHTLINK — Prototype 1</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #100e25;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 55px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #d4c4ff;
+    }
+
+    .status {
+      color: #a78bfa;
+      font-size: 11px;
+      border: 1px solid #59458c;
+      padding: 7px 10px;
+      border-radius: 20px;
+    }
+
+    .screen {
+      display: none;
+      text-align: center;
+      animation: appear 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 13px;
+    }
+
+    .description {
+      color: #b9aed5;
+      line-height: 1.7;
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    .touch-area {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      margin: 0 auto 22px;
+      border: 2px solid #9675e8;
+      background: radial-gradient(circle, #38245f, #211638);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .touch-area.holding {
+      transform: scale(0.96);
+      box-shadow: 0 0 35px #9165e888;
+      border-color: #d6c3ff;
+    }
+
+    .finger {
+      font-size: 48px;
+    }
+
+    .touch-label {
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .hint {
+      color: #9d8ebd;
+      font-size: 12px;
+      margin-bottom: 30px;
+    }
+
+    .panel {
+      background: #211a3c;
+      border: 1px solid #392c5e;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+      text-align: left;
+    }
+
+    .panel p {
+      color: #b9aed5;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 15px 20px;
+      width: 100%;
+      background: #7652c8;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button.secondary {
+      background: #30264b;
+      border: 1px solid #59458c;
+    }
+
+    button.danger {
+      background: #713d62;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .timer {
+      font-size: 48px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin: 25px 0;
+      color: #d5c5ff;
+    }
+
+    .orb {
+      width: 125px;
+      height: 125px;
+      margin: 25px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #9a7bea, #342052);
+      box-shadow: 0 0 35px #8661d855;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      50% { transform: scale(1.08); opacity: 0.75; }
+    }
+
+    .notice {
+      color: #c2b4df;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 28px;
+    }
+
+    .result {
+      font-size: 14px;
+      color: #c9bce7;
+      line-height: 2;
+      text-align: left;
+    }
+
+    .result strong {
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+
+    <header>
+      <div class="brand">THOUGHTLINK</div>
+      <div class="status" id="topStatus">PROTOTYPE 01</div>
+    </header>
+
+    <!-- SCREEN 1: TOUCH ACTIVATION -->
+    <section class="screen active" id="welcomeScreen">
+      <h1>Connect with your mind.</h1>
+
+      <p class="description">
+        Begin a private Free Thought session.
+        Touch and hold the centre to activate THOUGHTLINK.
+      </p>
+
+      <div class="touch-area" id="touchArea">
+        <div class="finger">◎</div>
+        <div class="touch-label" id="touchLabel">
+          TOUCH TO BEGIN
+        </div>
+      </div>
+
+      <p class="hint" id="touchHint">
+        Keep your finger on the screen for 1.2 seconds.
+      </p>
+
+      <div class="panel">
+        <strong>THOUGHTLINK status</strong>
+        <p id="welcomeMessage">
+          Waiting for touch activation.
+        </p>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: FREE THOUGHT -->
+    <section class="screen" id="thoughtScreen">
+      <p class="status">FREE THOUGHT MODE</p>
+
+      <h1 style="margin-top:25px">
+        Your mind. Your direction.
+      </h1>
+
+      <p class="description">
+        Think freely. There is no required subject,
+        answer or task.
+      </p>
+
+      <div class="orb"></div>
+
+      <div class="timer" id="timer">00:00</div>
+
+      <p id="sessionStatus" class="hint">
+        Your session is ready.
+      </p>
+
+      <div class="panel">
+        <strong>Private thinking space</strong>
+        <p>
+          You do not need to type or speak your thoughts.
+          You can pause or end the session whenever you choose.
+        </p>
+      </div>
+
+      <button id="pauseButton">PAUSE SESSION</button>
+      <button class="danger" id="endButton">END SESSION</button>
+    </section>
+
+    <!-- SCREEN 3: SUMMARY -->
+    <section class="screen" id="summaryScreen">
+      <h1>Session complete.</h1>
+
+      <p class="description">
+        Here is what THOUGHTLINK recorded.
+      </p>
+
+      <div class="panel result" id="summaryContent"></div>
+
+      <button id="newSessionButton">
+        START NEW SESSION
+      </button>
+
+      <button class="secondary" id="homeButton">
+        RETURN HOME
+      </button>
+    </section>
+
+    <p class="notice">
+      RESEARCH PROTOTYPE · Touchscreen interaction only.
+      This prototype does not measure brain activity
+      or read thought content.
+    </p>
+
+  </main>
+
+  <script>
+    const HOLD_DURATION = 1200;
+
+    const touchArea = document.getElementById("touchArea");
+    const touchLabel = document.getElementById("touchLabel");
+    const touchHint = document.getElementById("touchHint");
+    const welcomeMessage = document.getElementById("welcomeMessage");
+
+    const timerDisplay = document.getElementById("timer");
+    const sessionStatus = document.getElementById("sessionStatus");
+
+    let holdTimeout = null;
+    let activePointer = null;
+    let sessionState = "IDLE";
+
+    let sessionStartedAt = null;
+    let pausedAt = null;
+    let totalPausedMs = 0;
+    let timerInterval = null;
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    function formatTime(milliseconds) {
+      const seconds = Math.floor(milliseconds / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const remaining = seconds % 60;
+
+      return (
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remaining).padStart(2, "0")
+      );
+    }
+
+    function getElapsedTime() {
+      if (!sessionStartedAt) return 0;
+
+      const endTime = pausedAt || Date.now();
+
+      return Math.max(
+        0,
+        endTime - sessionStartedAt - totalPausedMs
+      );
+    }
+
+    function updateTimer() {
+      timerDisplay.textContent = formatTime(getElapsedTime());
+    }
+
+    function startHold(event) {
+      if (sessionState !== "IDLE") return;
+      if (activePointer !== null) return;
+
+      activePointer = event.pointerId;
+
+      try {
+        touchArea.setPointerCapture(event.pointerId);
+      } catch (error) {
+        // Pointer capture may not be available on every device.
+      }
+
+      touchArea.classList.add("holding");
+      touchLabel.textContent = "ACTIVATING...";
+      touchHint.textContent = "Keep holding...";
+
+      holdTimeout = setTimeout(() => {
+        if (activePointer === null) return;
+
+        sessionState = "READY";
+        activePointer = null;
+
+        touchArea.classList.remove("holding");
+        touchLabel.textContent = "ACTIVATED";
+        welcomeMessage.textContent =
+          "Activation successful. Your Free Thought session is ready.";
+
+        document.getElementById("topStatus").textContent =
+          "ACTIVATED";
+
+        showScreen("thoughtScreen");
+        startSession();
+      }, HOLD_DURATION);
+    }
+
+    function cancelHold() {
+      if (holdTimeout) {
+        clearTimeout(holdTimeout);
+        holdTimeout = null;
+      }
+
+      activePointer = null;
+      touchArea.classList.remove("holding");
+
+      if (sessionState === "IDLE") {
+        touchLabel.textContent = "TOUCH TO BEGIN";
+        touchHint.textContent =
+          "Keep your finger on the screen for 1.2 seconds.";
+      }
+    }
+
+    touchArea.addEventListener("pointerdown", startHold);
+
+    touchArea.addEventListener("pointerup", () => {
+      if (sessionState === "IDLE") cancelHold();
+    });
+
+    touchArea.addEventListener("pointercancel", cancelHold);
+
+    function startSession() {
+      sessionState = "ACTIVE";
+      sessionStartedAt = Date.now();
+      totalPausedMs = 0;
+      pausedAt = null;
+
+      sessionStatus.textContent = "Session in progress.";
+
+      updateTimer();
+
+      timerInterval = setInterval(updateTimer, 250);
+    }
+
+    function pauseSession() {
+      if (sessionState !== "ACTIVE") return;
+
+      pausedAt = Date.now();
+      sessionState = "PAUSED";
+
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      sessionStatus.textContent = "Session paused.";
+
+      document.getElementById("pauseButton").textContent =
+        "RESUME SESSION";
+    }
+
+    function resumeSession() {
+      if (sessionState !== "PAUSED") return;
+
+      totalPausedMs += Date.now() - pausedAt;
+      pausedAt = null;
+
+      sessionState = "ACTIVE";
+
+      sessionStatus.textContent = "Session in progress.";
+
+      document.getElementById("pauseButton").textContent =
+        "PAUSE SESSION";
+
+      timerInterval = setInterval(updateTimer, 250);
+    }
+
+    document.getElementById("pauseButton").addEventListener(
+      "click",
+      () => {
+        if (sessionState === "ACTIVE") {
+          pauseSession();
+        } else if (sessionState === "PAUSED") {
+          resumeSession();
+        }
+      }
+    );
+
+    function endSession() {
+      if (
+        sessionState !== "ACTIVE" &&
+        sessionState !== "PAUSED"
+      ) return;
+
+      const duration = getElapsedTime();
+
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      sessionState = "COMPLETED";
+
+      const summary = document.getElementById("summaryContent");
+
+      summary.innerHTML = `
+        <strong>Session type:</strong> Free Thought<br>
+        <strong>Duration:</strong> ${formatTime(duration)}<br>
+        <strong>Input source:</strong> Touchscreen<br>
+        <strong>Session status:</strong> Completed<br>
+        <strong>Brain signal:</strong> Not available<br>
+        <strong>Thought content:</strong> Not measured
+      `;
+
+      showScreen("summaryScreen");
+      document.getElementById("topStatus").textContent =
+        "COMPLETED";
+    }
+
+    document.getElementById("endButton").addEventListener(
+      "click",
+      endSession
+    );
+
+    function resetPrototype() {
+      clearInterval(timerInterval);
+      clearTimeout(holdTimeout);
+
+      timerInterval = null;
+      holdTimeout = null;
+      activePointer = null;
+
+      sessionState = "IDLE";
+      sessionStartedAt = null;
+      pausedAt = null;
+      totalPausedMs = 0;
+
+      timerDisplay.textContent = "00:00";
+      touchLabel.textContent = "TOUCH TO BEGIN";
+
+      welcomeMessage.textContent =
+        "Waiting for touch activation.";
+
+      touchHint.textContent =
+        "Keep your finger on the screen for 1.2 seconds.";
+
+      sessionStatus.textContent = "Your session is ready.";
+
+      document.getElementById("pauseButton").textContent =
+        "PAUSE SESSION";
+
+      document.getElementById("topStatus").textContent =
+        "PROTOTYPE 01";
+
+      touchArea.classList.remove("holding");
+
+      showScreen("welcomeScreen");
+    }
+
+    document.getElementById("newSessionButton").addEventListener(
+      "click",
+      resetPrototype
+    );
+
+    document.getElementById("homeButton").addEventListener(
+      "click",
+      resetPrototype
+    );
+  </script>
+</body>
+</html>
