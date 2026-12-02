@@ -1,4 +1,4 @@
-
+import { SessionEngine } from "./js/session-engine.js";
 import { SignalEngine } from "./signal-engine.js";
 import { PatternEngine } from "./pattern-engine.js";
 import { IntelligenceCore } from "./intelligence-core.js";
