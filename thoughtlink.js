@@ -37,3 +37,58 @@ export class ThoughtLink {
     this.intelligence.reset();
   }
 }
+
+// ==========================================
+// THOUGHTLINK SESSION INTEGRATION
+// ==========================================
+
+const sessionEngine = new SessionEngine();
+
+function publishSessionUpdate(data) {
+    window.dispatchEvent(
+        new CustomEvent("thoughtlink:session-update", {
+            detail: data
+        })
+    );
+}
+
+const ThoughtLinkSession = {
+
+    start(participantName) {
+        const result = sessionEngine.start(participantName);
+        publishSessionUpdate(result);
+        return result;
+    },
+
+    pause() {
+        const result = sessionEngine.pause();
+        publishSessionUpdate(result);
+        return result;
+    },
+
+    resume() {
+        const result = sessionEngine.resume();
+        publishSessionUpdate(result);
+        return result;
+    },
+
+    end() {
+        const result = sessionEngine.end();
+        publishSessionUpdate(result);
+        return result;
+    },
+
+    status() {
+        return sessionEngine.getStatus();
+    },
+
+    reset() {
+        const result = sessionEngine.reset();
+        publishSessionUpdate(result);
+        return result;
+    }
+};
+
+window.THOUGHTLINK_SESSION = ThoughtLinkSession;
+
+console.log("THOUGHTLINK SESSION ENGINE CONNECTED");
