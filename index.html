@@ -275,8 +275,6 @@ footer {
   VYRA TECHNOLOGIES · THOUGHTLINK RESEARCH
 </footer>
 
-<script type="module">
-
 import { ThoughtLink } from "./thoughtlink.js";
 
 const system = new ThoughtLink();
@@ -287,21 +285,14 @@ const resetButton = document.getElementById("reset");
 let experimentCount = 0;
 
 function runExperiment() {
-
   const result = system.runExperiment();
 
   experimentCount++;
 
-  const sample = result.sample;
-  const pattern = result.pattern;
-  const analysis = result.analysis;
+  const { sample, pattern, analysis, report } = result;
 
-  document.getElementById("eda").textContent =
-    sample.eda;
-
-  document.getElementById("pulse").textContent =
-    sample.pulse;
-
+  document.getElementById("eda").textContent = sample.eda;
+  document.getElementById("pulse").textContent = sample.pulse;
   document.getElementById("temperature").textContent =
     sample.temperature;
 
@@ -315,59 +306,82 @@ function runExperiment() {
     pattern.message;
 
   document.getElementById("observations").textContent =
-    pattern.unusual
+    pattern.unusual.length
       ? pattern.unusual.join(" · ")
-      : "No baseline comparison yet.";
+      : pattern.status === "LEARNING"
+        ? "Baseline comparison pending."
+        : "No major differences detected.";
 
   document.getElementById("interpretation").textContent =
     analysis.interpretation;
 
+  // Personal calibration
+  document.getElementById("calibrationStatus").textContent =
+    pattern.baseline ? "CALIBRATION COMPLETE" : "LEARNING";
+
+  document.getElementById("calibrationProgress").textContent =
+    `${Math.min(pattern.sampleCount, 5)} / 5 samples collected`;
+
+  document.getElementById("baselineValues").textContent =
+    pattern.baseline
+      ? `EDA: ${pattern.baseline.eda} | Pulse: ${pattern.baseline.pulse} | Temperature: ${pattern.baseline.temperature} °C`
+      : "Collecting samples to establish baseline.";
+
+  // Experiment history
   const history = document.getElementById("history");
 
-  const item = document.createElement("div");
+  if (experimentCount === 1) {
+    history.innerHTML = "";
+  }
 
+  const item = document.createElement("div");
   item.className = "history-item";
 
   item.textContent =
-    "Experiment " + experimentCount +
-    " | Pulse: " + sample.pulse +
-    " | EDA: " + sample.eda +
-    " | " + pattern.status;
+    `Experiment ${experimentCount} | ` +
+    `Pulse: ${sample.pulse} | ` +
+    `EDA: ${sample.eda} | ` +
+    pattern.status;
 
   history.prepend(item);
 }
 
-runButton.addEventListener("click", runExperiment);
-
-resetButton.addEventListener("click", () => {
-
+function resetExperiment() {
   system.resetExperiment();
-
   experimentCount = 0;
 
   document.getElementById("eda").textContent = "--";
   document.getElementById("pulse").textContent = "--";
   document.getElementById("temperature").textContent = "--";
 
-  document.getElementById("status").textContent =
-    "SYSTEM RESET";
+  document.getElementById("status").textContent = "SYSTEM RESET";
 
   document.getElementById("patternStatus").textContent =
     "Waiting for samples";
 
   document.getElementById("patternMessage").textContent =
-    "Start a new experiment.";
+    "Start a new experiment to collect simulated data.";
 
   document.getElementById("observations").textContent = "";
 
   document.getElementById("interpretation").textContent =
     "No analysis has been performed yet.";
 
+  document.getElementById("calibrationStatus").textContent =
+    "Not calibrated";
+
+  document.getElementById("calibrationProgress").textContent =
+    "0 / 5 samples collected";
+
+  document.getElementById("baselineValues").textContent =
+    "Baseline values will appear here.";
+
   document.getElementById("history").textContent =
     "No recorded experiments.";
-});
+}
 
-</script>
+runButton.addEventListener("click", runExperiment);
+resetButton.addEventListener("click", resetExperiment);
 
 </body>
 </html>
