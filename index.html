@@ -238,6 +238,52 @@ footer {
   </div>
 </div>
 
+<div class="section">
+  <h2>Personal Sample Collection</h2>
+
+  <div class="panel">
+    <p>Enter your sample readings below.</p>
+
+    <form id="sampleForm">
+
+      <label for="sampleSource">Sample source</label>
+      <select id="sampleSource" required>
+        <option value="Personal measurement">Personal measurement</option>
+        <option value="Research dataset">Research dataset</option>
+        <option value="Demonstration data">Demonstration data</option>
+      </select>
+
+      <label for="inputPulse">Pulse (BPM)</label>
+      <input id="inputPulse" type="number"
+        min="20" max="250" step="1" required>
+
+      <label for="inputEda">Skin conductance (demo units)</label>
+      <input id="inputEda" type="number"
+        min="0" max="100" step="0.01" required>
+
+      <label for="inputTemperature">Temperature (°C)</label>
+      <input id="inputTemperature" type="number"
+        min="20" max="45" step="0.01" required>
+
+      <label for="sampleNote">Sample note (optional)</label>
+      <input id="sampleNote" type="text"
+        maxlength="120" placeholder="Optional research note">
+
+      <button class="primary" type="submit">
+        Submit Sample
+      </button>
+
+    </form>
+
+    <p id="sampleFeedback" aria-live="polite"></p>
+
+    <p class="warning">
+      Enter only readings you have permission to use.
+      Demonstration values are not real biological measurements.
+    </p>
+  </div>
+</div>
+
   <div class="section">
     <h2>AI Interpretation</h2>
 
