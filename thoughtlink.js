@@ -4,7 +4,6 @@ import { PatternEngine } from "./pattern-engine.js";
 import { IntelligenceCore } from "./intelligence-core.js";
 
 export class ThoughtLink {
-
   constructor() {
     this.signals = new SignalEngine();
     this.patterns = new PatternEngine();
@@ -13,15 +12,22 @@ export class ThoughtLink {
 
   runExperiment() {
     const sample = this.signals.generateSample();
-
     const pattern = this.patterns.addSample(sample);
-
     const analysis = this.intelligence.process(pattern);
 
     return {
       sample,
       pattern,
-      analysis
+      analysis,
+      report: this.getReport()
+    };
+  }
+
+  getReport() {
+    return {
+      experiments: this.signals.getHistory(),
+      calibration: this.patterns.getReport(),
+      intelligence: this.intelligence.getReport()
     };
   }
 
