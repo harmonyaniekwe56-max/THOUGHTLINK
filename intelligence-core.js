@@ -1,14 +1,10 @@
 
 /*
   THOUGHTLINK — VYRA TECHNOLOGIES
-  PHASE 6: INTELLIGENCE CORE
-
-  Experimental software.
-  Does not read or identify thoughts.
+  PHASE 8: INTELLIGENCE CORE
 */
 
 export class IntelligenceCore {
-
   constructor() {
     this.observations = [];
   }
@@ -17,35 +13,29 @@ export class IntelligenceCore {
     const result = {
       title: "THOUGHTLINK ANALYSIS",
       status: pattern.status,
-      observations: [],
+      sampleCount: pattern.sampleCount,
+      observations: [...(pattern.unusual || [])],
       interpretation: "",
       limitations: [
-        "Input readings are simulated.",
-        "Biological signals cannot identify exact thoughts.",
-        "Interpretations require independent validation."
+        "All input readings are simulated.",
+        "Signal patterns cannot identify exact thoughts.",
+        "Pattern differences do not establish emotions or intentions."
       ]
     };
 
     if (pattern.status === "LEARNING") {
       result.interpretation =
-        "The system needs more samples before comparing patterns.";
+        `Calibration in progress. ${pattern.message}`;
 
-      return result;
-    }
-
-    if (pattern.unusual.length > 0) {
-      result.observations = pattern.unusual;
-
+    } else if (pattern.unusual.length > 0) {
       result.interpretation =
-        "Some signal patterns differ from the established baseline. " +
-        "The cause cannot be determined from these measurements.";
+        "Differences from the simulated baseline were detected. " +
+        "Their cause cannot be determined from these readings.";
+
     } else {
-      result.observations = [
-        "No major changes detected in the simulated readings."
-      ];
-
       result.interpretation =
-        "The current readings are relatively similar to the baseline.";
+        "The current simulated readings are relatively similar " +
+        "to the established baseline.";
     }
 
     this.observations.push(result);
