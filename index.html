@@ -320,9 +320,9 @@ footer {
 <footer>
   VYRA TECHNOLOGIES · THOUGHTLINK RESEARCH
 </footer>
-
+<script>
 import { ThoughtLink } from "./thoughtlink.js";
-
+<script type="module" src="./thoughtlink.js"></script>
 const system = new ThoughtLink();
 
 const runButton = document.getElementById("run");
@@ -428,6 +428,6 @@ function resetExperiment() {
 
 runButton.addEventListener("click", runExperiment);
 resetButton.addEventListener("click", resetExperiment);
-
+</script>
 </body>
 </html>
